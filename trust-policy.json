@@ -1,6 +1,23 @@
 {
-  "schema_version": "enclava-trust-policy-v1",
-  "label": "e2e-drill preprod independent verification (repinned 2026-09-08: fresh app post stale-seed incident, digest b555ce84)",
+  "amd": {
+    "allowed_measurements": [
+      "c4d3fa4662e3b3e63f3439f0af880e5f6a7c341792a0c3d1da7d99ffd57c7f0534e95d53baa27d1da40e1b4e6aa3e32e"
+    ],
+    "guest_policy_mask": 18446744073709551615,
+    "guest_policy_value": 196608,
+    "minimum_tcb": {
+      "bootloader": 12,
+      "fmc": 0,
+      "microcode": 88,
+      "snp": 28,
+      "tee": 0
+    },
+    "revocation_max_age_seconds": 3888000,
+    "trusted_ark_sha256": [
+      "4c6598d19c18719c5dfd4a7d335f674e5bfe1d8f800cea2cf270c10d103db2f1"
+    ]
+  },
+  "label": "canary-r14 staging independent verification (pins moved 2026-11-06: canary-r14 in the e2e-pass-3 org, platform release shared-policy-v1.1-2026.11.04.1, image 9a296e64 under the 4Gi logs fence)",
   "required_checks": [
     "binding.challenge_nonce",
     "binding.target_origin",
@@ -28,56 +45,7 @@
     "supply_chain.portable_integrity",
     "supply_chain.signatures"
   ],
-  "amd": {
-    "trusted_ark_sha256": [
-      "4c6598d19c18719c5dfd4a7d335f674e5bfe1d8f800cea2cf270c10d103db2f1"
-    ],
-    "allowed_measurements": [
-      "853739f980c88e3b2df5aa951d221cd33a35f13e16819ab9871949699ba6c7882c7b1b3ead64d214572ba452c09de96f"
-    ],
-    "minimum_tcb": {
-      "bootloader": 10,
-      "tee": 0,
-      "fmc": 0,
-      "snp": 24,
-      "microcode": 84
-    },
-    "guest_policy_mask": 18446744073709551615,
-    "guest_policy_value": 196608,
-    "revocation_max_age_seconds": 3888000
-  },
-  "target": {
-    "application_ids": [
-      "de7dbfad-238b-8703-916d-367a4de434ee"
-    ],
-    "attestation_proxy_digests": [
-      "sha256:8d01f80ff9d051ea40c0da0543682c1b33898b795c5f1f755e852cd205d930fa"
-    ],
-    "caddy_digests": [
-      "sha256:ba4182b5a9196649f1a43e38a434238f8826540bf0289b61e517e0143f16071e"
-    ],
-    "image_digests": [
-      "sha256:b555ce84fb55ae28510bdf493d3891da3766478a7b92e8dbd341cf4fffba8442"
-    ],
-    "organization_ids": [
-      "b7b7638b-c9f8-46a8-9cc8-567a16b3a0bd"
-    ],
-    "origins": [
-      "https://e2e-drill.e62d05ff.enclava.dev"
-    ],
-    "platform_release_versions": [
-      "preprod-2026.09.08-wave-b-parity.2"
-    ],
-    "runtime_classes": [
-      "kata-qemu-snp"
-    ]
-  },
-  "trusted_org_keyring_sha256": [
-    "46293a7c3f9336fde56065b127b05efca3de9896838d64777cd8b89415cd6164"
-  ],
-  "trusted_policy_signing_pubkeys": [
-    "50bc3000f8aaba75b5aa47e45d64d5cf24c891e9711336e881797fe8a63c575d"
-  ],
+  "schema_version": "enclava-trust-policy-v1",
   "sigstore": {
     "fulcio_roots_der_base64": [
       "MIIB9zCCAXygAwIBAgIUALZNAPFdxHPwjeDloDwyYChAO/4wCgYIKoZIzj0EAwMwKjEVMBMGA1UEChMMc2lnc3RvcmUuZGV2MREwDwYDVQQDEwhzaWdzdG9yZTAeFw0yMTEwMDcxMzU2NTlaFw0zMTEwMDUxMzU2NThaMCoxFTATBgNVBAoTDHNpZ3N0b3JlLmRldjERMA8GA1UEAxMIc2lnc3RvcmUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAT7XeFT4rb3PQGwS4IajtLk3/OlnpgangaBclYpsYBr5i+4ynB07ceb3LP0OIOZdxexX69c5iVuyJRQ+Hz05yi+UF3uBWAlHpiS5sh0+H2GHE7SXrk1EC5m1Tr19L9gg92jYzBhMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRYwB5fkUWlZql6zJChkyLQKsXF+jAfBgNVHSMEGDAWgBRYwB5fkUWlZql6zJChkyLQKsXF+jAKBggqhkjOPQQDAwNpADBmAjEAj1nHeXZp+13NWBNa+EDsDP8G1WWg1tCMWP/WHPqpaVo0jhsweNFZgSs0eE7wYI4qAjEA2WB9ot98sIkoF3vZYdd3/VtWB5b9TNMea7Ix/stJ5TfcLLeABLE4BNJOsQ4vnBHJ"
@@ -95,9 +63,41 @@
     "oidc_issuer": "https://token.actions.githubusercontent.com",
     "source_repository": "gzuuus/enclava-canary",
     "workflow_ref": "gzuuus/enclava-canary/.github/workflows/build-sign.yml@refs/heads/main",
-    "provenance_builder_id": "https://github.com/gzuuus/enclava-canary/actions/runs/33516381539/attempts/1"
+    "provenance_builder_id": "https://github.com/gzuuus/enclava-canary/actions/runs/38550489896/attempts/1"
+  },
+  "target": {
+    "application_ids": [
+      "31c7e1dd-f7fe-8d48-bb29-a8793ca09e64"
+    ],
+    "attestation_proxy_digests": [
+      "sha256:6c43310ec0abcede1b0c4678d05983b28f2210b0d139d9f0e68a85f1ce44ff48"
+    ],
+    "caddy_digests": [
+      "sha256:e4ab07ae747da4299053b180048b4645d4ecfbd76de06894c22aedc83c075ef6"
+    ],
+    "image_digests": [
+      "sha256:9a296e6475035b40abdf3d062ff3c8c3706c2f1a965b6b9e1fe27828a8d53f60"
+    ],
+    "organization_ids": [
+      "6d7f5091-8981-4ffb-a6ca-4e07d303e679"
+    ],
+    "origins": [
+      "https://canary-r14.ea1f55fc.dev.enclava.work"
+    ],
+    "platform_release_versions": [
+      "shared-policy-v1.1-2026.11.04.1"
+    ],
+    "runtime_classes": [
+      "kata-qemu-snp"
+    ]
   },
   "transport": {
     "require_tls_channel_spki": false
-  }
+  },
+  "trusted_org_keyring_sha256": [
+    "d69c508850d9754a672eacffcafd3df1a84b16cecc2f587d0c99aa422db3f600"
+  ],
+  "trusted_policy_signing_pubkeys": [
+    "8e8c2d06c66cd21be5069fad1978800b8202ad846877ec3ff023c8cb803448b2"
+  ]
 }

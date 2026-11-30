@@ -2,9 +2,8 @@ name: verify-nightly
 
 # Re-runs the canary's proof claim independently: fetches a fresh nonce-bound
 # SEV-SNP proof bundle from the live origin and appraises it against
-# trust-policy.json (obtained from this repo, not from the VM).
-# Red until the proof-serving proxy is rolled out to the canary's env — see
-# README "Independent verification".
+# trust-policy.json (obtained from this repo, not from the VM). Green is the
+# canary's real health signal — see README "Independent verification".
 
 on:
   schedule:
@@ -18,12 +17,21 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      # Pinned to the last public rev before the org-signing-key custody wave —
-      # matches the canary's platform. Bump deliberately.
+      # Pinned deliberately to the cap rev the trust-policy anchors were validated
+      # against (post-7f354bcb platform-release root). Bump together with any repin.
       - name: Install enclava CLI (pinned rev)
-        run: cargo install --git https://github.com/enclava-labs/cap --rev 5d17ebc0b9aa6ca252b39400f50a448061fc7c00 enclava-cli --locked
+        run: cargo install --git https://github.com/enclava-labs/cap --rev 9d86d59f22b44e702c5e8997cf7c73e22f475d9e enclava-cli --locked
+
+      # Tenant workload TLS issues from the Let's Encrypt *staging* directory
+      # since the 2026-11-05 flip, so fresh/renewed canary certs chain to the
+      # staging roots (YE for ECDSA accounts, YR for RSA), which are not in
+      # public trust stores. Pinned here as public trust anchors.
+      - name: Trust the Let's Encrypt staging roots
+        run: |
+          sudo cp certs/le-staging-roots.pem /usr/local/share/ca-certificates/le-staging-roots.crt
+          sudo update-ca-certificates
 
       - name: Verify live canary (proof bundle + policy appraisal)
-        run: enclava verify https://e2e-drill.e62d05ff.enclava.dev --policy trust-policy.json
+        run: enclava verify https://canary-r14.ea1f55fc.dev.enclava.work --policy trust-policy.json
