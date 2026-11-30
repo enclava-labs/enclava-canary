@@ -17,7 +17,7 @@
       "4c6598d19c18719c5dfd4a7d335f674e5bfe1d8f800cea2cf270c10d103db2f1"
     ]
   },
-  "label": "canary-r14 staging independent verification (repinned 2026-10-14: staging cluster, image 9a296e64 under the 4Gi logs fence)",
+  "label": "canary-r14 staging independent verification (pins moved 2026-11-06: canary-r14 in the e2e-pass-3 org, platform release shared-policy-v1.1-2026.11.04.1, image 9a296e64 under the 4Gi logs fence)",
   "required_checks": [
     "binding.challenge_nonce",
     "binding.target_origin",

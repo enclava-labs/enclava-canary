@@ -38,7 +38,7 @@ Verify the live canary:
 
 ```bash
 cargo install --git https://github.com/enclava-labs/cap enclava-cli   # or a pinned --rev
-enclava verify https://e2e-drill.e62d05ff.enclava.dev --policy trust-policy.json
+enclava verify https://canary-r14.ea1f55fc.dev.enclava.work --policy trust-policy.json
 ```
 
 - `trust-policy.json` (repo root) defines "good": allowed AMD measurements, minimum TCB,
@@ -46,11 +46,8 @@ enclava verify https://e2e-drill.e62d05ff.enclava.dev --policy trust-policy.json
   runtime class, and origin. It is obtained from this repo — not from the VM being verified.
 - CI re-runs the verification nightly ([`verify-nightly`](.github/workflows/verify-nightly.yml),
   pinned CLI rev); the badge is the canary's real health signal — the page has no say in it.
-  Until the proof-serving proxy rolls out to the canary's environment, the job runs **red**:
-  the honest state, since an endpoint that isn't served yet can't pass — and a badge that
-  can't fail proves nothing.
 
-[![verify-nightly](https://github.com/gzuuus/enclava-canary/actions/workflows/verify-nightly.yml/badge.svg)](https://github.com/gzuuus/enclava-canary/actions/workflows/verify-nightly.yml)
+[![verify-nightly](https://github.com/enclava-labs/enclava-canary/actions/workflows/verify-nightly.yml/badge.svg)](https://github.com/enclava-labs/enclava-canary/actions/workflows/verify-nightly.yml)
 
 ## Guest report (structured in-guest state)
 

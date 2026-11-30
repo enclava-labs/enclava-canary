@@ -2,9 +2,8 @@ name: verify-nightly
 
 # Re-runs the canary's proof claim independently: fetches a fresh nonce-bound
 # SEV-SNP proof bundle from the live origin and appraises it against
-# trust-policy.json (obtained from this repo, not from the VM).
-# Red until the proof-serving proxy is rolled out to the canary's env — see
-# README "Independent verification".
+# trust-policy.json (obtained from this repo, not from the VM). Green is the
+# canary's real health signal — see README "Independent verification".
 
 on:
   schedule:
@@ -18,7 +17,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       # Pinned deliberately to the cap rev the trust-policy anchors were validated
       # against (post-7f354bcb platform-release root). Bump together with any repin.
